@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your income, expenses and savings with a simple personal finance dashboard.">
+    <title>MoneyMate | Income & Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">Money<span>Mate.</span></a>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+                <button id="exportBtn" class="export-btn">↓ Export CSV</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+                <h1>Welcome back!</h1>
+                <p>Manage your money. Track your progress.</p>
+            </div>
+            <div class="today-date" id="todayDate"></div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid" aria-label="Financial summary">
+
+            <article class="summary-card balance-card">
+                <div class="card-top">
+                    <span>Available Balance</span>
+                    <span class="card-icon">💰</span>
+                </div>
+                <h2 id="balance">₹0.00</h2>
+                <p>Your current balance</p>
+            </article>
+
+            <article class="summary-card income-card">
+                <div class="card-top">
+                    <span>Total Income</span>
+                    <span class="card-icon">↗</span>
+                </div>
+                <h2 id="income">₹0.00</h2>
+                <p>Money received</p>
+            </article>
+
+            <article class="summary-card expense-card">
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <span class="card-icon">↘</span>
+                </div>
+                <h2 id="expense">₹0.00</h2>
+                <p>Money spent</p>
+            </article>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <!-- Transaction Form -->
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">TRANSACTION MANAGEMENT</p>
+                        <h2 id="formHeading">Add Transaction</h2>
+                    </div>
+                    <span class="heading-icon">✚</span>
+                </div>
+
+                <form id="transactionForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Monthly salary"
+                            maxlength="60"
+                            required
+                        >
+                        <small class="error" id="descriptionError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                        <small class="error" id="amountError"></small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Transaction Type</label>
+                            <select id="type" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Salary">Salary</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Education">Education</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Health">Health</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                        <small class="error" id="dateError"></small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn" id="submitBtn">
+                            + Add Transaction
+                        </button>
+                        <button type="button" class="cancel-btn hidden" id="cancelBtn">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Category Chart -->
+            <section class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SPENDING ANALYSIS</p>
+                        <h2>Expense Breakdown</h2>
+                    </div>
+                    <span class="heading-icon">◉</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart" aria-label="Expense breakdown by category" role="img">
+                        Expense breakdown chart.
+                    </canvas>
+                </div>
+
+                <div id="chartLegend" class="chart-legend"></div>
+            </section>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="panel transactions-panel">
+
+            <div class="panel-heading transaction-heading">
+                <div>
+                    <p class="eyebrow">YOUR FINANCIAL ACTIVITY</p>
+                    <h2>Recent Transactions</h2>
+                </div>
+                <span class="transaction-count" id="transactionCount">0 Transactions</span>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <label class="visually-hidden" for="searchInput">Search transactions</label>
+                    <input type="search" id="searchInput" placeholder="Search transactions...">
+                </div>
+
+                <label class="visually-hidden" for="filterType">Filter by type</label>
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <label class="visually-hidden" for="filterCategory">Filter by category</label>
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div>📊</div>
+                <h3>No transactions yet</h3>
+                <p>Start tracking your money by adding your first transaction.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 MoneyMate. Built with HTML, CSS & JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
